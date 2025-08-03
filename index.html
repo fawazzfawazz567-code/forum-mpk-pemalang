@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pengumuman Hasil Score FORUM MPK Kab. Pemalang</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(to right, #ff4b5c, #0066cc);
+      color: white;
+      text-align: center;
+      padding: 40px;
+    }
+    h1 {
+      font-size: 2.5em;
+      margin-bottom: 20px;
+    }
+    input[type="text"] {
+      padding: 10px;
+      width: 300px;
+      border-radius: 5px;
+      border: none;
+      font-size: 1em;
+    }
+    button {
+      padding: 10px 20px;
+      margin-left: 10px;
+      font-size: 1em;
+      background-color: white;
+      color: #0066cc;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    #result {
+      margin-top: 30px;
+      font-size: 1.5em;
+      background: rgba(255,255,255,0.2);
+      padding: 20px;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Pengumuman Hasil Score<br>FORUM MPK Kabupaten Pemalang</h1>
+
+  <input type="text" id="inputKomisi" placeholder="Masukkan nama komisi...">
+  <button onclick="cariHasil()">Lihat Hasil</button>
+
+  <div id="result"></div>
+
+  <script>
+    const data = {
+      \"sekretaris\": { skor: 475, predikat: \"Sangat Baik\" },
+      \"bendahara\": { skor: 471, predikat: \"Sangat Baik\" },
+      \"komisi a\": { skor: 465, predikat: \"Baik\" },
+      \"komisi b\": { skor: 460, predikat: \"Baik\" },
+      \"komisi c\": { skor: 485, predikat: \"Absolute Predikat\" },
+      \"korwil\": { skor: 484, predikat: \"Absolute Predikat\" }
+    };
+
+    function cariHasil() {
+      const input = document.getElementById(\"inputKomisi\").value.trim().toLowerCase();
+      const resultDiv = document.getElementById(\"result\");
+
+      if (data[input]) {
+        const hasil = data[input];
+        resultDiv.innerHTML = `
+          <strong>Nama Komisi:</strong> ${input.charAt(0).toUpperCase() + input.slice(1)}<br>
+          <strong>Score:</strong> ${hasil.skor}<br>
+          <strong>Predikat:</strong> ${hasil.predikat}
+        `;
+      } else {
+        resultDiv.innerHTML = \"<span style='color: yellow;'>Komisi tidak ditemukan. Pastikan penulisan benar.</span>\";
+      }
+    }
+  </script>
+</body>
+</html>
